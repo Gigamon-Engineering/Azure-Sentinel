@@ -4,13 +4,17 @@ import { IsValidSolutionDomainsVerticals } from "./validDomainsVerticals.js";
 import { IsValidSupportObject } from "./validSupportObject.js";
 import { IsValidBrandingContent } from "./validMSBranding.js";
 import { IsValidSolutionID } from "./validSolutionID.js";
-import { MainTemplateDomainVerticalValidationError, MainTemplateSupportObjectValidationError, InvalidFileContentError, InvalidSolutionIDValidationError } from "../utils/validationError.js";
+import { isValidCustomTableSchemas } from "../utils/dataConnectorCheckers/customTableSchemaChecker.js";
+import { MainTemplateDomainVerticalValidationError, MainTemplateSupportObjectValidationError, InvalidFileContentError, InvalidSolutionIDValidationError, DataConnectorValidationError } from "../utils/validationError.js";
 // function to check if the solution is valid
 export async function IsValidSolution(filePath) {
     IsValidSolutionDomainsVerticals(filePath);
     IsValidSupportObject(filePath);
     IsValidBrandingContent(filePath);
     IsValidSolutionID(filePath);
+    if (filePath.endsWith("mainTemplate.json")) {
+        isValidCustomTableSchemas(filePath);
+    }
     return 0 /* ExitCode.SUCCESS */;
 }
 // Array to store file type suffixes for the check
@@ -39,6 +43,9 @@ let CheckOptions = {
         }
         else if (e instanceof InvalidSolutionIDValidationError) {
             logger.logError("Validation for Solution ID Failed.");
+        }
+        else if (e instanceof DataConnectorValidationError) {
+            logger.logError(`Custom Table Schema Validation Failed: ${e.message}`);
         }
     },
     // Callback function to handle final failure
