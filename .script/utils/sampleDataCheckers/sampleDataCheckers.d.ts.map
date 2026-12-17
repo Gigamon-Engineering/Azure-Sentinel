@@ -1,1 +1,1 @@
-{"version":3,"file":"sampleDataCheckers.d.ts","sourceRoot":"","sources":["sampleDataCheckers.ts"],"names":[],"mappings":"AAEA,wBAAgB,iBAAiB,CAAC,iBAAiB,EAAE,MAAM,WAcxD"}
+{"version":3,"file":"sampleDataCheckers.d.ts","sourceRoot":"","sources":["sampleDataCheckers.ts"],"names":[],"mappings":"AAwBA,wBAAgB,4BAA4B,CAAC,QAAQ,EAAE,MAAM,GAAG,OAAO,CAEtE;AAED,wBAAgB,qBAAqB,CAAC,KAAK,EAAE,MAAM,GAAG,OAAO,CAwB5D;AAWD,wBAAgB,6BAA6B,CAC3C,iBAAiB,EAAE,OAAO,EAC1B,QAAQ,SAAK,GACZ,OAAO,CAyCT;AAED,wBAAgB,iBAAiB,CAAC,iBAAiB,EAAE,GAAG,WAkBvD"}

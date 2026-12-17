@@ -1,8 +1,8 @@
 import { GetDiffFiles, GetPRDetails } from "../gitHubWrapper.js";
-import gitP from 'simple-git';
+import { simpleGit } from 'simple-git';
 import { WorkbookValidationError } from "../validationError.js";
 const workingDir = process.cwd();
-const git = gitP(workingDir);
+const git = simpleGit(workingDir);
 const fileTypeSuffixes = [".json"];
 const filePathFolderPrefixes = ["Workbooks"];
 const fileKinds = ["Modified"];

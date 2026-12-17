@@ -1,12 +1,12 @@
 import { runCheckOverChangedFiles } from "./utils/changedFilesValidator.js";
 import { GetPRDetails } from "./utils/gitHubWrapper.js";
 import * as logger from "./utils/logger.js";
-import gitP from 'simple-git';
+import { simpleGit } from 'simple-git';
 import { readFileSync } from 'fs';
 const workingDir = process.cwd();
 const guidRegex = "[0-9a-fA-F]{8}\-[0-9a-fA-F]{4}\-[0-9a-fA-F]{4}\-[0-9a-fA-F]{4}\-[0-9a-fA-F]{12}";
 const templateIdRegex = `(id: ${guidRegex}(.|\n)*){2}`;
-const git = gitP(workingDir);
+const git = simpleGit(workingDir);
 export async function IsIdHasChanged(filePath) {
     const skipValidationCheckFilePath = workingDir + "/.script/tests/idChangeValidatorTest/SkipIdValidationsTemplates.json";
     console.log("skipValidationCheckFilePath: " + skipValidationCheckFilePath);
